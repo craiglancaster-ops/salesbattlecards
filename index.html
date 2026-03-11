@@ -1,0 +1,733 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Sales Battlecards&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>* {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-sizing: border-box;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>min-height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 40px 20px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>header {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 50px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>header h1 {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 2.8rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #ffffff;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 2px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>header h1 span {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #96bf48;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>header p {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #aaa;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 1px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.cards-grid {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 30px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>max-width: 1300px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 0 auto;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card-container {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 340px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>height: 460px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>perspective: 1200px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card-inner {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: transform 0.75s cubic-bezier(0.4, 0.2, 0.2, 1);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transform-style: preserve-3d;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card-container.flipped .card-inner {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transform: rotateY(180deg);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card-front,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card-back {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>backface-visibility: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>-webkit-backface-visibility: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 30px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* FRONT */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card-front {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(145deg, #1a1a2e, #16213e);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(150, 191, 72, 0.3);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 20px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.05);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card-front:hover {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-color: rgba(150, 191, 72, 0.7);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 20px rgba(150, 191, 72, 0.2);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card-front .card-number {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 50px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>height: 50px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(135deg, #96bf48, #6a9a2a);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.2rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 800;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #fff;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 4px 15px rgba(150, 191, 72, 0.4);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card-front .objection-label {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.7rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 3px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #96bf48;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card-front .objection-text {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.35rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #ffffff;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>line-height: 1.5;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 30px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card-front .flip-hint {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.75rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: rgba(255,255,255,0.3);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 1px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: auto;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card-front .flip-hint span {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: inline-block;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>animation: bounce 1.8s infinite;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>@keyframes bounce {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>0%, 100% { transform: translateY(0); }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>50% { transform: translateY(-5px); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* BACK */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card-back {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(145deg, #1e2d1a, #243320);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(150, 191, 72, 0.4);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 20px 60px rgba(0,0,0,0.5);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transform: rotateY(180deg);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: flex-start;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>overflow-y: auto;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card-back::-webkit-scrollbar {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card-back::-webkit-scrollbar-track {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card-back::-webkit-scrollbar-thumb {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(150,191,72,0.4);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 2px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.flip-back-btn {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(150, 191, 72, 0.15);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(150, 191, 72, 0.4);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #96bf48;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.7rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 1.5px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 6px 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-self: flex-start;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: background 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.flip-back-btn:hover {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(150, 191, 72, 0.28);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.section {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.section:last-child {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.section-label {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.65rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 2.5px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 5px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.section-label .dot {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 7px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>height: 7px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-shrink: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.acknowledge .section-label { color: #64b5f6; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.acknowledge .dot<span class="Apple-converted-space">            </span>{ background: #64b5f6; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.clarify .section-label<span class="Apple-converted-space">      </span>{ color: #ffb74d; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.clarify .dot<span class="Apple-converted-space">                </span>{ background: #ffb74d; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.reframe .section-label<span class="Apple-converted-space">      </span>{ color: #ce93d8; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.reframe .dot<span class="Apple-converted-space">                </span>{ background: #ce93d8; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.nextstep .section-label <span class="Apple-converted-space">    </span>{ color: #96bf48; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.nextstep .dot <span class="Apple-converted-space">              </span>{ background: #96bf48; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.section-content {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.82rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #d0d0d0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>line-height: 1.55;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.section-content p {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.section-content p:last-child {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.divider {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>height: 1px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(255,255,255,0.07);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 12px 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* DID THIS WORK */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.did-it-work {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding-top: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-top: 1px solid rgba(255,255,255,0.1);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-shrink: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.did-it-work-label {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.75rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: rgba(255,255,255,0.5);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 1px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.did-it-work-btns {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.dtw-btn {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 5px 14px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.78rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 0.5px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: transform 0.15s, opacity 0.15s;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.dtw-btn:hover {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transform: scale(1.08);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.dtw-btn:active {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transform: scale(0.96);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.dtw-btn.yes {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(135deg, #96bf48, #6a9a2a);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #fff;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.dtw-btn.no {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(255,255,255,0.1);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: rgba(255,255,255,0.6);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(255,255,255,0.15);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.dtw-btn.no:hover {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(255, 80, 80, 0.2);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-color: rgba(255,80,80,0.4);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #ff8080;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* EMOJI OVERLAY */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.emoji-overlay {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: fixed;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>top: 0; left: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100vw;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>pointer-events: none;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>z-index: 9999;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.emoji-piece {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 80px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>height: 80px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>object-fit: contain;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>animation: floatUp 2.4s ease-in forwards;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>opacity: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>@keyframes floatUp {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>0% <span class="Apple-converted-space">  </span>{ opacity: 0; <span class="Apple-converted-space">  </span>transform: translateY(0px) scale(0.5) rotate(0deg); }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>15%<span class="Apple-converted-space">  </span>{ opacity: 1; <span class="Apple-converted-space">  </span>transform: translateY(-40px) scale(1) rotate(10deg); }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>80%<span class="Apple-converted-space">  </span>{ opacity: 1; <span class="Apple-converted-space">  </span>transform: translateY(-320px) scale(1.1) rotate(-8deg); }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>100% { opacity: 0; <span class="Apple-converted-space">  </span>transform: translateY(-420px) scale(0.9) rotate(15deg); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* YES banner */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.result-banner {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: fixed;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>top: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>left: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transform: translate(-50%, -50%) scale(0);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>z-index: 10000;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(0,0,0,0.85);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 28px 48px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>pointer-events: none;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>animation: popBanner 2.8s ease forwards;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 2px solid;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.result-banner.yes-banner {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-color: #96bf48;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.result-banner.no-banner {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-color: #ff6b6b;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.result-banner p {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.4rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 800;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #fff;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 1px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.result-banner .banner-emoji {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 2.2rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>@keyframes popBanner {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>0% <span class="Apple-converted-space">  </span>{ transform: translate(-50%, -50%) scale(0); <span class="Apple-converted-space">  </span>opacity: 0; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>15%<span class="Apple-converted-space">  </span>{ transform: translate(-50%, -50%) scale(1.1); opacity: 1; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>25%<span class="Apple-converted-space">  </span>{ transform: translate(-50%, -50%) scale(1); <span class="Apple-converted-space">  </span>opacity: 1; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>75%<span class="Apple-converted-space">  </span>{ transform: translate(-50%, -50%) scale(1); <span class="Apple-converted-space">  </span>opacity: 1; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>100% { transform: translate(-50%, -50%) scale(0.9); opacity: 0; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>footer {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 60px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: rgba(255,255,255,0.2);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.8rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 1px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>@media (max-width: 400px) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.card-container {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>width: 300px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>height: 480px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;header&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h1&gt;Sales &lt;span&gt;Battlecards&lt;/span&gt;&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p&gt;Click a card to reveal the response strategy&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="cards-grid"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- CARD 1 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="card-container" id="card1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card-inner"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-front" onclick="flipCard('card1')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-number"&gt;1&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="objection-label"&gt;Objection&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="objection-text"&gt;"Daily sales cuts margins too tight"&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flip-hint"&gt;&lt;span&gt;↻&lt;/span&gt; &amp;nbsp;Click to flip&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-back"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="flip-back-btn" onclick="flipCard('card1')"&gt;↩ Flip Back&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="section acknowledge"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-label"&gt;&lt;span class="dot"&gt;&lt;/span&gt;Acknowledge&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p&gt;Completely get it — I've run my own small online store before and understand the slim margins you're working with.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="divider"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="section clarify"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-label"&gt;&lt;span class="dot"&gt;&lt;/span&gt;Clarify&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p&gt;Curious if you've received funding from another source before?&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p&gt;How do you manage slow periods throughout the year?&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="divider"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="section reframe"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-label"&gt;&lt;span class="dot"&gt;&lt;/span&gt;Reframe&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p&gt;Traditional lending institutions are more rigid and not as flexible to the sales nuances we see.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p&gt;Many merchants find that when sales are slow, a fixed payment is tough on cash flow.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="divider"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="section nextstep"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-label"&gt;&lt;span class="dot"&gt;&lt;/span&gt;Next Step&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p&gt;Let's touch base tomorrow and crunch what those numbers would look like with your high and low seasons. I can show you how this would look for your shop.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="did-it-work"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="did-it-work-label"&gt;Did this work?&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="did-it-work-btns"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;button class="dtw-btn yes" onclick="triggerReaction('yes')"&gt;👍 Yes&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;button class="dtw-btn no"<span class="Apple-converted-space">  </span>onclick="triggerReaction('no')"&gt;👎 No&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- CARD 2 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="card-container" id="card2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card-inner"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-front" onclick="flipCard('card2')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-number"&gt;2&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="objection-label"&gt;Objection&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="objection-text"&gt;"Don't need funding, try to stay debt-free"&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flip-hint"&gt;&lt;span&gt;↻&lt;/span&gt; &amp;nbsp;Click to flip&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-back"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="flip-back-btn" onclick="flipCard('card2')"&gt;↩ Flip Back&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="section acknowledge"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-label"&gt;&lt;span class="dot"&gt;&lt;/span&gt;Acknowledge&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p&gt;Hey, I totally get the initial desire to keep a business debt free.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="divider"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="section clarify"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-label"&gt;&lt;span class="dot"&gt;&lt;/span&gt;Clarify&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p&gt;When you say debt-free, how do you fund plans that grow your business?&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="divider"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="section reframe"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-label"&gt;&lt;span class="dot"&gt;&lt;/span&gt;Reframe&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p&gt;I see that you've been on our platform for 5 years and have not grown past $1M in revenue — this isn't debt for debt's sake, it's capital to grow.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="divider"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="section nextstep"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-label"&gt;&lt;span class="dot"&gt;&lt;/span&gt;Next Step&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p&gt;Let's discuss some of your growth initiatives and see if capital can fund a ROI plan.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="did-it-work"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="did-it-work-label"&gt;Did this work?&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="did-it-work-btns"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;button class="dtw-btn yes" onclick="triggerReaction('yes')"&gt;👍 Yes&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;button class="dtw-btn no"<span class="Apple-converted-space">  </span>onclick="triggerReaction('no')"&gt;👎 No&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- CARD 3 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="card-container" id="card3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card-inner"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-front" onclick="flipCard('card3')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-number"&gt;3&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="objection-label"&gt;Objection&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="objection-text"&gt;"Rates are too high"&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flip-hint"&gt;&lt;span&gt;↻&lt;/span&gt; &amp;nbsp;Click to flip&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-back"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="flip-back-btn" onclick="flipCard('card3')"&gt;↩ Flip Back&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="section acknowledge"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-label"&gt;&lt;span class="dot"&gt;&lt;/span&gt;Acknowledge&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p&gt;Makes sense, and honestly I hear that from time to time. We're not going to be the cheapest in the market — for that reason, Shopify Capital isn't a fit for everyone.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="divider"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="section clarify"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-label"&gt;&lt;span class="dot"&gt;&lt;/span&gt;Clarify&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p&gt;Curious — is there anything else important to you outside of rates?&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="divider"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="section reframe"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-label"&gt;&lt;span class="dot"&gt;&lt;/span&gt;Reframe&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p&gt;Most merchants who value rates end up going with us for quick access to funds and flexible terms — with no impact on personal credit. Not even a soft check.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p&gt;The rates may not be as high as they seem once we review your specific numbers.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="divider"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="section nextstep"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-label"&gt;&lt;span class="dot"&gt;&lt;/span&gt;Next Step&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p&gt;I'll do my best on the rates — but if quick access and flexible terms matter to you, would it make sense to connect Friday and review your numbers specifically?&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="did-it-work"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="did-it-work-label"&gt;Did this work?&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="did-it-work-btns"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;button class="dtw-btn yes" onclick="triggerReaction('yes')"&gt;👍 Yes&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;button class="dtw-btn no"<span class="Apple-converted-space">  </span>onclick="triggerReaction('no')"&gt;👎 No&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- CARD 4 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="card-container" id="card4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card-inner"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-front" onclick="flipCard('card4')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-number"&gt;4&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="objection-label"&gt;Objection&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="objection-text"&gt;"Limits too low / offer not relevant to total business revenue"&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flip-hint"&gt;&lt;span&gt;↻&lt;/span&gt; &amp;nbsp;Click to flip&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-back"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="flip-back-btn" onclick="flipCard('card4')"&gt;↩ Flip Back&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="section acknowledge"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-label"&gt;&lt;span class="dot"&gt;&lt;/span&gt;Acknowledge&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p&gt;I completely understand needing a card that mirrors your business revenue.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="divider"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="section clarify"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-label"&gt;&lt;span class="dot"&gt;&lt;/span&gt;Clarify&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p&gt;Curious — if you could free up $10K on your existing card, would you do it?&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="divider"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="section reframe"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-label"&gt;&lt;span class="dot"&gt;&lt;/span&gt;Reframe&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p&gt;Many merchants in your position activate credit to offload $10K in transactions, free up space on their current card, and earn better cashback — no credit check, no bureau reporting.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p&gt;We can activate your current offer and apply for limit increases once we see spending activity.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="divider"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="section nextstep"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-label"&gt;&lt;span class="dot"&gt;&lt;/span&gt;Next Step&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p&gt;I can walk you through activation right now — it takes two minutes. Link one provider to start earning cash-back immediately. I commit to applying for a limit increase as soon as two spends come in.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="did-it-work"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="did-it-work-label"&gt;Did this work?&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="did-it-work-btns"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;button class="dtw-btn yes" onclick="triggerReaction('yes')"&gt;👍 Yes&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;button class="dtw-btn no"<span class="Apple-converted-space">  </span>onclick="triggerReaction('no')"&gt;👎 No&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- CARD 5 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="card-container" id="card5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card-inner"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-front" onclick="flipCard('card5')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-number"&gt;5&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="objection-label"&gt;Objection&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="objection-text"&gt;"I use my travel card / want cash-back, not statement credit"&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flip-hint"&gt;&lt;span&gt;↻&lt;/span&gt; &amp;nbsp;Click to flip&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-back"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="flip-back-btn" onclick="flipCard('card5')"&gt;↩ Flip Back&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="section acknowledge"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-label"&gt;&lt;span class="dot"&gt;&lt;/span&gt;Acknowledge&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p&gt;Totally fair — I do the same thing myself.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="divider"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="section clarify"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-label"&gt;&lt;span class="dot"&gt;&lt;/span&gt;Clarify&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p&gt;What percentage of your current card are you typically utilising?&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="divider"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="section reframe"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-label"&gt;&lt;span class="dot"&gt;&lt;/span&gt;Reframe&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p&gt;All of my merchants who are growing use this &lt;em&gt;alongside&lt;/em&gt; their existing AMEX or Chase — it's not a replacement. It complements what you already have.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="divider"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="section nextstep"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-label"&gt;&lt;span class="dot"&gt;&lt;/span&gt;Next Step&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p&gt;Would it be helpful if we scheduled some time this time next week to walk through how it works alongside your current setup?&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="did-it-work"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="did-it-work-label"&gt;Did this work?&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="did-it-work-btns"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;button class="dtw-btn yes" onclick="triggerReaction('yes')"&gt;👍 Yes&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;button class="dtw-btn no"<span class="Apple-converted-space">  </span>onclick="triggerReaction('no')"&gt;👎 No&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;footer&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p&gt;Shopify Capital · Sales Battlecards · Exercise 3&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/footer&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Emoji overlay container --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="emoji-overlay" id="emojiOverlay"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function flipCard(cardId) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const card = document.getElementById(cardId);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>card.classList.toggle('flipped');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function triggerReaction(type) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const overlay = document.getElementById('emojiOverlay');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>overlay.innerHTML = '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const gifUrl = type === 'yes'</p>
+<p class="p1"><span class="Apple-converted-space">        </span>? 'https://emoji.slack-edge.com/T017D49VC3F/mountain_goat_spin_colors/67be7f1c29459a83.gif'</p>
+<p class="p1"><span class="Apple-converted-space">        </span>: 'https://emoji.slack-edge.com/T017D49VC3F/sad-cat1/029772b66dc1fa1e.gif';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const count = type === 'yes' ? 18 : 14;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const bannerMsg = type === 'yes' ? '🎉 Let\'s gooo! Deal secured!' : '😿 Shake it off — next one\'s yours!';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const bannerClass = type === 'yes' ? 'yes-banner' : 'no-banner';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Spawn emoji pieces</p>
+<p class="p1"><span class="Apple-converted-space">      </span>for (let i = 0; i &lt; count; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const img = document.createElement('img');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>img.src = gifUrl;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>img.className = 'emoji-piece';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>const size = 60 + Math.random() * 60;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>img.style.width = size + 'px';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>img.style.height = size + 'px';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>img.style.left = (Math.random() * 95) + 'vw';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>img.style.bottom = '-100px';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>const duration = 2.0 + Math.random() * 1.2;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>img.style.animationDuration = duration + 's';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>img.style.animationDelay = '0s';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>overlay.appendChild(img);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>setTimeout(() =&gt; img.remove(), duration * 1000 + 100);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}, i * 120);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Show banner</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const banner = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>banner.className = `result-banner ${bannerClass}`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>banner.innerHTML = `&lt;div class="banner-emoji"&gt;${type === 'yes' ? '🐐' : '🐱'}&lt;/div&gt;&lt;p&gt;${bannerMsg}&lt;/p&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.body.appendChild(banner);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>setTimeout(() =&gt; banner.remove(), 2900);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
